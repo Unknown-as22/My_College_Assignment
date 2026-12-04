@@ -1,0 +1,15 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA)
+VALIDATION RESULT REPORT
+==============================================================
+Report UUID: 11df8a56-cbcc-4836-8fc1-7d2056bc26b9 (EXTERNAL)
+File: testing.txt
+Date: 2026-12-04 10:43:12
+Overall Result: FAIL
+==============================================================
+
+Not fully validated: CSV content checks were skipped.
+
+FILE-LEVEL / VALIDATION ISSUES
+--------------------------------------------------------------
+1. Filename issue: Invalid filename format. Expected AQ_DATA_YYYYMMDDHHMMSS (for example, AQ_DATA_20261127140530).
+2. CSV content validation was not performed because the selected file is not a CSV file.

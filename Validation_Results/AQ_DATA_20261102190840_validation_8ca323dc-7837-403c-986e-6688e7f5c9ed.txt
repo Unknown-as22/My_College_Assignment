@@ -1,0 +1,14 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA)
+VALIDATION RESULT REPORT
+==============================================================
+Report UUID: 8ca323dc-7837-403c-986e-6688e7f5c9ed (EXTERNAL)
+File: AQ_DATA_20261102190840.csv
+Date: 2026-12-04 10:41:30
+Overall Result: FAIL
+==============================================================
+
+Validation could not be completed.
+
+FILE-LEVEL / VALIDATION ISSUES
+--------------------------------------------------------------
+1. [WinError 10053] An established connection was aborted by the software in your host machine

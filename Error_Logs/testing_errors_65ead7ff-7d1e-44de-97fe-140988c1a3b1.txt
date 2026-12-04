@@ -1,0 +1,10 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA) - VALIDATION ERROR REPORT
+==========================================================
+Report UUID: 65ead7ff-7d1e-44de-97fe-140988c1a3b1 (EXTERNAL)
+File: testing.txt
+Date: 2026-12-04 10:43:12
+
+ERROR DETAILS
+----------------------------------------------------------
+1. Filename issue: Invalid filename format. Expected AQ_DATA_YYYYMMDDHHMMSS (for example, AQ_DATA_20261127140530).
+
