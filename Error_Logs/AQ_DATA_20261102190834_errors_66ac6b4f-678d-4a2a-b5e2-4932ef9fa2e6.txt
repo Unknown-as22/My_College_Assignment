@@ -1,0 +1,21 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA) - VALIDATION ERROR REPORT
+==========================================================
+File: AQ_DATA_20261102190834.csv
+Date: 2026-12-09 16:55:36
+
+ERROR DETAILS
+----------------------------------------------------------
+1. Row 2 (sensor_id: 89): Invalid humidity format '3.52': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '8.38': exactly 3 decimal places required (example: 4.765).
+
+2. Row 4 (sensor_id: 57): Invalid CO format '0.95': exactly 3 decimal places required (example: 4.765).
+
+3. Row 5 (sensor_id: 7): Invalid NO2 format '3.04': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '1.3': exactly 3 decimal places required (example: 4.765).
+
+4. Row 6 (sensor_id: 150): Invalid NO2 format '6.95': exactly 3 decimal places required (example: 4.765).
+
+5. Row 8 (sensor_id: 47): Invalid SO2 format '0.77': exactly 3 decimal places required (example: 4.765).
+
+6. Row 9 (sensor_id: 8): Invalid NO2 format '4.08': exactly 3 decimal places required (example: 4.765).
+
+7. Row 11 (sensor_id: 108): Invalid SO2 format '0.04': exactly 3 decimal places required (example: 4.765).; Invalid NH3 format '1.96': exactly 3 decimal places required (example: 4.765).
+

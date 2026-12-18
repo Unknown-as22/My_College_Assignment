@@ -1,0 +1,19 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA) - VALIDATION ERROR REPORT
+==========================================================
+File: AQ_DATA_20261031160529.csv
+Date: 2026-12-09 16:15:33
+
+ERROR DETAILS
+----------------------------------------------------------
+1. Row 6 (batch_id: 151): Invalid CO format '1.06': exactly 3 decimal places required (example: 4.765).
+
+2. Row 7 (batch_id: 19): Invalid VOC format '3.93': exactly 3 decimal places required (example: 4.765).
+
+3. Row 8 (batch_id: 7): Invalid O3 format '2.14': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '6.86': exactly 3 decimal places required (example: 4.765).
+
+4. Row 9 (batch_id: 174): Invalid PM10 format '4.43': exactly 3 decimal places required (example: 4.765).
+
+5. Row 10 (batch_id: 133): Invalid SO2 format '8.68': exactly 3 decimal places required (example: 4.765).
+
+6. Row 11 (batch_id: 53): Invalid PM10 format '3.9': exactly 3 decimal places required (example: 4.765).
+

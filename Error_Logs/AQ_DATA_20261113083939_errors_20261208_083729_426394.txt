@@ -1,0 +1,129 @@
+GREENFIELD ENVIRONMENTAL AGENCY (GEA) - VALIDATION ERROR REPORT
+==========================================================
+File: AQ_DATA_20261113083939.csv
+Date: 2026-12-08 08:37:29
+
+ERROR DETAILS
+----------------------------------------------------------
+1. Row 2 (sensor_id: 281): Invalid humidity format '2.88': exactly 3 decimal places required (example: 4.765).
+
+2. Row 5 (sensor_id: 135): Invalid NO2 format '0.68': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '5.72': exactly 3 decimal places required (example: 4.765).
+
+3. Row 7 (sensor_id: 1144): Invalid NO2 format '7.56': exactly 3 decimal places required (example: 4.765).
+
+4. Row 9 (sensor_id: 11): Invalid PM10 format '0.99': exactly 3 decimal places required (example: 4.765).
+
+5. Row 11 (sensor_id: 216): Invalid CO format '3.09': exactly 3 decimal places required (example: 4.765).
+
+6. Row 12 (sensor_id: 1961): Invalid temperature format '1.65': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '2.16': exactly 3 decimal places required (example: 4.765).
+
+7. Row 13 (sensor_id: 1401): Invalid temperature format '0.45': exactly 3 decimal places required (example: 4.765).
+
+8. Row 16 (sensor_id: 1161): Invalid O3 format '8.49': exactly 3 decimal places required (example: 4.765).
+
+9. Row 17 (sensor_id: 717): Invalid PM2_5 format '1.67': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '4.27': exactly 3 decimal places required (example: 4.765).
+
+10. Row 19 (sensor_id: 212): Invalid CO format '9.55': exactly 3 decimal places required (example: 4.765).
+
+11. Row 20 (sensor_id: 311): Invalid PM10 format '7.3': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '1.15': exactly 3 decimal places required (example: 4.765).; Invalid humidity format '4.43': exactly 3 decimal places required (example: 4.765).
+
+12. Row 21 (sensor_id: 1146): Invalid PM2_5 format '6.4': exactly 3 decimal places required (example: 4.765).; Invalid NO2 format '0.8': exactly 3 decimal places required (example: 4.765).
+
+13. Row 24 (sensor_id: 1431): Invalid SO2 format '9.78': exactly 3 decimal places required (example: 4.765).; Invalid NH3 format '3.61': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '6.43': exactly 3 decimal places required (example: 4.765).
+
+14. Row 25 (sensor_id: 771): Invalid NO2 format '4.45': exactly 3 decimal places required (example: 4.765).
+
+15. Row 27 (sensor_id: 331): Invalid SO2 format '1.95': exactly 3 decimal places required (example: 4.765).
+
+16. Row 30 (sensor_id: 1318): Invalid PM2_5 format '9.41': exactly 3 decimal places required (example: 4.765).; Invalid NO2 format '0.09': exactly 3 decimal places required (example: 4.765).; Invalid CO format '4.73': exactly 3 decimal places required (example: 4.765).
+
+17. Row 34 (sensor_id: 881): Invalid NO2 format '3.11': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '8.72': exactly 3 decimal places required (example: 4.765).; Invalid humidity format '1.69': exactly 3 decimal places required (example: 4.765).; Invalid SO2 format '8.88': exactly 3 decimal places required (example: 4.765).
+
+18. Row 38 (sensor_id: 1125): Invalid NO2 format '7.91': exactly 3 decimal places required (example: 4.765).
+
+19. Row 39 (sensor_id: 1181): Invalid NO2 format '5.96': exactly 3 decimal places required (example: 4.765).
+
+20. Row 42 (sensor_id: 11): Duplicate sensor_id value '11' within this file.; Invalid NH3 format '4.99': exactly 3 decimal places required (example: 4.765).
+
+21. Row 44 (sensor_id: 621): Duplicate sensor_id value '621' within this file.; Invalid PM10 format '4.86': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '9.83': exactly 3 decimal places required (example: 4.765).; Invalid SO2 format '8.78': exactly 3 decimal places required (example: 4.765).
+
+22. Row 45 (sensor_id: 1612): Invalid temperature format '7.73': exactly 3 decimal places required (example: 4.765).
+
+23. Row 46 (sensor_id: 1018): Invalid SO2 format '2.51': exactly 3 decimal places required (example: 4.765).
+
+24. Row 47 (sensor_id: 451): Duplicate sensor_id value '451' within this file.; Invalid CO format '0.06': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '1.32': exactly 3 decimal places required (example: 4.765).
+
+25. Row 48 (sensor_id: 1719): Invalid PM2_5 format '6.43': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '3.94': exactly 3 decimal places required (example: 4.765).
+
+26. Row 49 (sensor_id: 1817): Invalid SO2 format '8.91': exactly 3 decimal places required (example: 4.765).
+
+27. Row 52 (sensor_id: 719): Invalid humidity format '2.63': exactly 3 decimal places required (example: 4.765).
+
+28. Row 53 (sensor_id: 516): Invalid CO format '5.59': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '0.53': exactly 3 decimal places required (example: 4.765).
+
+29. Row 54 (sensor_id: 118): Invalid NO2 format '7.16': exactly 3 decimal places required (example: 4.765).; Invalid O3 format '7.55': exactly 3 decimal places required (example: 4.765).; Invalid CO format '9.64': exactly 3 decimal places required (example: 4.765).
+
+30. Row 56 (sensor_id: 317): Invalid PM2_5 format '5.38': exactly 3 decimal places required (example: 4.765).
+
+31. Row 58 (sensor_id: 181): Invalid PM2_5 format '3.55': exactly 3 decimal places required (example: 4.765).; Invalid SO2 format '8.55': exactly 3 decimal places required (example: 4.765).
+
+32. Row 60 (sensor_id: 1312): Invalid O3 format '4.06': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '3.96': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '2.47': exactly 3 decimal places required (example: 4.765).
+
+33. Row 62 (sensor_id: 124): Invalid SO2 format '7.23': exactly 3 decimal places required (example: 4.765).
+
+34. Row 63 (sensor_id: 313): Invalid PM2_5 format '6.53': exactly 3 decimal places required (example: 4.765).
+
+35. Row 64 (sensor_id: 1691): Invalid NH3 format '8.44': exactly 3 decimal places required (example: 4.765).
+
+36. Row 66 (sensor_id: 151): Invalid PM10 format '1.43': exactly 3 decimal places required (example: 4.765).; Invalid O3 format '7.6': exactly 3 decimal places required (example: 4.765).; Invalid NH3 format '4.12': exactly 3 decimal places required (example: 4.765).
+
+37. Row 67 (sensor_id: 153): Invalid PM2_5 format '9.32': exactly 3 decimal places required (example: 4.765).
+
+38. Row 68 (sensor_id: 519): Invalid PM2_5 format '6.44': exactly 3 decimal places required (example: 4.765).
+
+39. Row 71 (sensor_id: 413): Invalid PM2_5 format '2.72': exactly 3 decimal places required (example: 4.765).; Invalid CO format '6.36': exactly 3 decimal places required (example: 4.765).
+
+40. Row 72 (sensor_id: 1681): Invalid NO2 format '6.92': exactly 3 decimal places required (example: 4.765).; Invalid CO format '5.31': exactly 3 decimal places required (example: 4.765).
+
+41. Row 74 (sensor_id: 710): Invalid NH3 format '0.37': exactly 3 decimal places required (example: 4.765).
+
+42. Row 75 (sensor_id: 318): Invalid humidity format '5.81': exactly 3 decimal places required (example: 4.765).
+
+43. Row 76 (sensor_id: 1194): Invalid PM2_5 format '6.3': exactly 3 decimal places required (example: 4.765).
+
+44. Row 78 (sensor_id: 1164): Invalid CO format '9.32': exactly 3 decimal places required (example: 4.765).; Invalid VOC format '3.25': exactly 3 decimal places required (example: 4.765).
+
+45. Row 79 (sensor_id: 918): Invalid temperature format '1.33': exactly 3 decimal places required (example: 4.765).; Invalid NH3 format '5.61': exactly 3 decimal places required (example: 4.765).
+
+46. Row 80 (sensor_id: 810): Invalid humidity format '5.8': exactly 3 decimal places required (example: 4.765).
+
+47. Row 81 (sensor_id: 1198): Invalid PM2_5 format '0.97': exactly 3 decimal places required (example: 4.765).
+
+48. Row 84 (sensor_id: 1913): Invalid CO format '8.53': exactly 3 decimal places required (example: 4.765).
+
+49. Row 86 (sensor_id: 1114): Invalid VOC format '9.42': exactly 3 decimal places required (example: 4.765).
+
+50. Row 87 (sensor_id: 1915): Invalid PM10 format '2.56': exactly 3 decimal places required (example: 4.765).; Invalid NH3 format '1.64': exactly 3 decimal places required (example: 4.765).
+
+51. Row 88 (sensor_id: 616): Invalid NO2 format '2.5': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '8.78': exactly 3 decimal places required (example: 4.765).
+
+52. Row 89 (sensor_id: 1918): Invalid PM10 format '6.66': exactly 3 decimal places required (example: 4.765).
+
+53. Row 90 (sensor_id: 1131): Invalid O3 format '5.14': exactly 3 decimal places required (example: 4.765).
+
+54. Row 91 (sensor_id: 681): Invalid VOC format '2.69': exactly 3 decimal places required (example: 4.765).
+
+55. Row 92 (sensor_id: 151): Duplicate sensor_id value '151' within this file.
+
+56. Row 93 (sensor_id: 771): Duplicate sensor_id value '771' within this file.; Invalid CO format '6.72': exactly 3 decimal places required (example: 4.765).
+
+57. Row 94 (sensor_id: 511): Invalid PM2_5 format '4.94': exactly 3 decimal places required (example: 4.765).
+
+58. Row 96 (sensor_id: 131): Invalid PM10 format '8.96': exactly 3 decimal places required (example: 4.765).
+
+59. Row 98 (sensor_id: 146): Duplicate sensor_id value '146' within this file.
+
+60. Row 100 (sensor_id: 717): Duplicate sensor_id value '717' within this file.; Invalid PM2_5 format '0.29': exactly 3 decimal places required (example: 4.765).
+
+61. Row 101 (sensor_id: 191): Duplicate sensor_id value '191' within this file.; Invalid SO2 format '6.78': exactly 3 decimal places required (example: 4.765).
+

@@ -1,0 +1,11 @@
+Greenfield Environmental Agency (GEA) - Validation Error Report
+File: AQ_DATA_20261102190840.csv
+Generated: 2026-12-09 15:49:25
+
+Validation errors:
+- Row 2 (sensor_id: 98): Invalid PM10 format '3.63': exactly 3 decimal places required (example: 4.765).; Invalid temperature format '2.73': exactly 3 decimal places required (example: 4.765).
+- Row 4 (sensor_id: 32): Invalid PM10 format '8.77': exactly 3 decimal places required (example: 4.765).
+- Row 5 (sensor_id: 90): Invalid temperature format '8.22': exactly 3 decimal places required (example: 4.765).
+- Row 6 (sensor_id: 181): Invalid O3 format '5.91': exactly 3 decimal places required (example: 4.765).; Invalid SO2 format '7.3': exactly 3 decimal places required (example: 4.765).
+- Row 7 (sensor_id: 147): Invalid VOC format '4.35': exactly 3 decimal places required (example: 4.765).
+- Row 10 (sensor_id: 12): Invalid temperature format '0.04': exactly 3 decimal places required (example: 4.765).; Invalid SO2 format '5.42': exactly 3 decimal places required (example: 4.765).

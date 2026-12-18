@@ -172,6 +172,8 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
         # Store filenames already checked during this application session.
         self.validated_files = set()
         self.passed_validation_files = set()
+        # Keep the latest FAIL details available when the user clicks Process.
+        self.validation_errors_by_file = {}
         self.pending_validation_errors = []
         # UUIDs are fetched in batches to reduce external API requests.
         self.external_uuid_pool = []
@@ -818,6 +820,7 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             non_csv_errors.append(
                 "CSV content validation was not performed because the selected file is not a CSV file."
             )
+            self.validation_errors_by_file[file_key] = non_csv_errors.copy()
             validation_report_path = self.save_validation_report(
                 filename,
                 passed=False,
@@ -851,36 +854,37 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
         )
 
     def process_selected_file(self):
-        """Process only a file that fully passed validation in this session."""
+        """Save a validated CSV into the folder matching its PASS/FAIL result."""
         filename = self.get_selected_file()
         if filename is None:
             return
 
+        # Processing is only supported for CSV files.
         if Path(filename).suffix.lower() != ".csv":
-            messagebox.showwarning(
+            messagebox.showerror(
                 "Unsupported File",
-                "Processing is available for CSV files only.",
+                "The system cannot process non-CSV files. Please select a CSV file.",
                 parent=self,
             )
             return
 
-        if filename.casefold() not in self.passed_validation_files:
+        file_key = filename.casefold()
+        if file_key not in self.validated_files:
             messagebox.showwarning(
                 "Validation Required",
-                "This file has not fully passed validation. Select the file, "
-                "click Validate, and resolve every validation issue before processing.",
+                "Please validate the selected file before clicking Process.",
                 parent=self,
             )
             return
 
-        output_dir = Path(__file__).resolve().parent / "Processed_Files"
-        output_dir.mkdir(parents=True, exist_ok=True)
-
+        # Both PASS and FAIL CSV files can be processed into separate folders.
+        passed = file_key in self.passed_validation_files
+        result_folder_name = "Valid_Results" if passed else "Invalid_Results"
         self.run_file_operation(
             "Process",
             filename,
-            lambda content: self.process_csv(
-                content, filename, output_dir
+            lambda content: self.save_validation_result_csv(
+                content, filename, passed
             ),
         )
 
@@ -1023,6 +1027,7 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
                     "at least one data row is required for a full PASS."
                 )
 
+            self.validation_errors_by_file[file_key] = validation_errors.copy()
             report_path = self.save_validation_report(
                 filename,
                 passed=fully_passed,
@@ -1060,7 +1065,24 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
                 "Activity", f"{operation_name}: {filename}. {result}"
             )
             if operation_name == "Process":
-                self.log_message("Valid", filename + ": " + result)
+                result_path = Path(result)
+                result_folder = result_path.parent
+                result_category = (
+                    "Valid" if result_folder.name == "Valid_Results" else "Invalid"
+                )
+                self.log_message(
+                    result_category,
+                    f"{filename}: original CSV saved to {result_path}"
+                )
+                try:
+                    os.startfile(str(result_folder))
+                except (AttributeError, OSError) as error:
+                    messagebox.showerror(
+                        "Cannot Open Result Folder",
+                        f"The CSV file was saved, but the result folder could not be opened automatically.\n\n"
+                        f"Folder: {result_folder}\n\n{error}",
+                        parent=self,
+                    )
 
         self.update_button_states()
 
@@ -1079,6 +1101,7 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             if operation_name == "Validate":
                 report_errors = list(self.pending_validation_errors)
                 report_errors.append(error_message)
+                self.validation_errors_by_file[filename.casefold()] = report_errors.copy()
                 report_path = self.save_validation_report(
                     filename,
                     passed=False,
@@ -1158,6 +1181,26 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
 
         return "Processed text file saved to " + str(output_path)
 
+    def save_validation_result_csv(self, content, filename, passed):
+        """Save the original CSV in Valid_Results or Invalid_Results."""
+        if Path(filename).suffix.lower() != ".csv":
+            raise ValueError("Only CSV files can be saved as validation results.")
+
+        folder_name = "Valid_Results" if passed else "Invalid_Results"
+        output_dir = Path(__file__).resolve().parent / folder_name
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        output_path = output_dir / Path(filename).name
+        if output_path.exists():
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+            output_path = output_dir / (
+                f"{Path(filename).stem}_{timestamp}{Path(filename).suffix}"
+            )
+
+        # Preserve the original downloaded CSV bytes without changing its data.
+        output_path.write_bytes(content)
+        return str(output_path)
+
     @staticmethod
     def save_download(content, destination):
         """Save the downloaded file to the chosen location."""
@@ -1218,15 +1261,14 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             character if character.isalnum() or character in "-_" else "_"
             for character in Path(filename).stem
         ).strip("_") or "validation"
-        report_id, id_source = self.request_external_uuid()
-        report_path = folder / f"{safe_name}_validation_{report_id}.txt"
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        report_path = folder / f"{safe_name}_validation_{timestamp}.txt"
         status = "PASS" if passed else "FAIL"
 
         with report_path.open("w", encoding="utf-8") as report_file:
             report_file.write("GREENFIELD ENVIRONMENTAL AGENCY (GEA)\n")
             report_file.write("VALIDATION RESULT REPORT\n")
             report_file.write("=" * 62 + "\n")
-            report_file.write(f"Report UUID: {report_id} ({id_source})\n")
             report_file.write(f"File: {filename}\n")
             report_file.write(f"Date: {datetime.now():%Y-%m-%d %H:%M:%S}\n")
             report_file.write(f"Overall Result: {status}\n")
@@ -1288,7 +1330,7 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
         return folder
 
     def request_external_uuid(self):
-        """Get a UUID v4 generated by the external UUIDTools API.
+        """Get a UUID v1 generated by the external UUIDTools API.
 
         UUIDs are fetched in batches to avoid making one HTTP request for
         every log entry. If the API is unavailable or rate-limited, local
@@ -1299,9 +1341,9 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
 
         # Avoid repeatedly waiting for a failing service during an outage.
         if time.monotonic() < self.uuid_api_retry_after:
-            return str(uuid.uuid4()), "LOCAL FALLBACK"
+            return str(uuid.uuid1()), "LOCAL FALLBACK"
 
-        api_url = "https://www.uuidtools.com/api/generate/v4/count/50"
+        api_url = "https://www.uuidtools.com/api/generate/v1/count/50"
         request = urllib.request.Request(
             api_url,
             headers={
@@ -1317,14 +1359,18 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             if not isinstance(payload, list) or not payload:
                 raise ValueError("The UUID API returned an unexpected response.")
 
-            # Validate the returned identifiers before adding them to the pool.
-            self.external_uuid_pool = [str(uuid.UUID(str(item))) for item in payload]
+            # Validate that every returned identifier is a UUID version 1.
+            parsed_identifiers = [uuid.UUID(str(item)) for item in payload]
+            if any(identifier.version != 1 for identifier in parsed_identifiers):
+                raise ValueError("The UUID API returned a UUID that is not version 1.")
+
+            self.external_uuid_pool = [str(identifier) for identifier in parsed_identifiers]
             self.uuid_api_retry_after = 0
             return self.external_uuid_pool.pop(0), "EXTERNAL"
         except Exception:
             # Retry the external service after a short pause; do not block logs.
             self.uuid_api_retry_after = time.monotonic() + 30
-            return str(uuid.uuid4()), "LOCAL FALLBACK"
+            return str(uuid.uuid1()), "LOCAL FALLBACK"
 
     def save_error_report(self, filename, errors):
         """Save one validation run's errors in a separate TXT report."""
@@ -1333,14 +1379,13 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             character if character.isalnum() or character in "-_" else "_"
             for character in Path(filename).stem
         ).strip("_") or "validation"
-        report_id, id_source = self.request_external_uuid()
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        report_path = folder / f"{safe_name}_errors_{report_id}.txt"
+        error_uuid, _uuid_source = self.request_external_uuid()
+        report_path = folder / f"{safe_name}_errors_{error_uuid}.txt"
 
         with report_path.open("w", encoding="utf-8") as report:
             report.write("GREENFIELD ENVIRONMENTAL AGENCY (GEA) - VALIDATION ERROR REPORT\n")
             report.write("=" * 58 + "\n")
-            report.write(f"Report UUID: {report_id} ({id_source})\n")
             report.write(f"File: {filename}\n")
             report.write(f"Date: {datetime.now():%Y-%m-%d %H:%M:%S}\n")
             report.write("\nERROR DETAILS\n")
@@ -1426,8 +1471,8 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             "2. Select Connect to load the server files.\n"
             "3. Select a CSV file from the file list.\n"
             "4. Select Validate to check its structure.\n"
-            "5. Process is enabled only after the file fully passes validation.\n"
-            "6. Processed TXT files are saved in Processed_Files.\n"
+            "5. After validation, Process is enabled for both PASS and FAIL results.\n"
+            "6. Process saves PASS CSV files to Valid_Results and FAIL CSV files to Invalid_Results, then opens the relevant folder.\n"
             "7. Download saves the original file.\n\n"
             "The application uses explicit FTPS on port 21. "
             "CSV validation checks headings and row lengths."
@@ -1467,14 +1512,14 @@ class GreenfieldEnvironmentalAgency(tk.Tk):
             ),
             text="Validated" if already_validated else "Validate",
         )
-        has_passed_validation = (
-            selected_csv
-            and self.selected_filename.casefold() in self.passed_validation_files
+        has_validation_result = (
+            selected
+            and self.selected_filename.casefold() in self.validated_files
         )
         self.process_button.configure(
             state=(
                 "normal"
-                if has_passed_validation and not self.busy
+                if has_validation_result and not self.busy
                 else "disabled"
             )
         )
